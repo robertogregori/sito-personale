@@ -155,12 +155,15 @@ $t-stati: (
     list-style: none;
     border-bottom: 1px solid $t-testo;
 
-    // Linea della soglia minima
+    // Linea della soglia minima.
+    // Altezza zero: il bordo superiore cade esattamente sulla soglia
+    // e l'etichetta "esce" sotto la linea senza spostarla.
     &::after {
       content: "Soglia minima 150 k€";
       position: absolute;
       left: 0; right: 0;
       bottom: calc(#{$t-soglia} / #{$t-scala} * 100%);
+      height: 0;
       border-top: 2px dashed $t-allarme;
       font-size: .8rem;
       color: $t-allarme;
