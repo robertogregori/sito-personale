@@ -1,0 +1,96 @@
+// =============================================================
+//  VARIABILI
+//  Palette ispirata ai vecchi libri mastri:
+//  copertina verde bottiglia, pagine chiare con righe blu,
+//  doppie righe rosse per i totali. Il blu ghiaccio richiama
+//  anche la mia passione per i viaggi.
+//  Le variabili Bootstrap vengono sovrascritte PRIMA di
+//  importare il framework: è così che si personalizza Bootstrap.
+// =============================================================
+
+// --- Palette del sito ---------------------------------------
+$copertina:       #0F3B2E;   // verde della copertina del registro
+$copertina-scura: #0A2B21;
+$copertina-chiara:#1D5442;
+$carta:           #F3F5EF;   // pagina del registro
+$carta-chiara:    #FBFCF8;
+$rigatura:        #C2D6E2;   // righe blu della carta
+$rigatura-forte:  #9DBBCD;
+$ghiaccio:        #92D0EA;   // blu ghiaccio: accento sul verde scuro
+$inchiostro:      #14231D;   // testo principale
+$grigio:          #4F5E57;   // testo secondario
+$rosso:           #BF3A22;   // inchiostro rosso dei totali
+$rosso-chiaro:    #F2765E;   // la stessa doppia riga, sul verde scuro
+
+// --- Tipografia ---------------------------------------------
+$font-serif: "Alegreya", Georgia, "Times New Roman", serif;
+$font-sans:  "Alegreya Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+// --- Override di Bootstrap -----------------------------------
+$enable-dark-mode:      false;
+$enable-shadows:        false;
+$enable-gradients:      false;
+
+$primary:   $copertina;
+$secondary: $grigio;
+$success:   $copertina-chiara;
+$danger:    $rosso;
+$info:      $ghiaccio;
+$light:     $carta-chiara;
+$dark:      $inchiostro;
+
+$body-bg:           $carta;
+$body-color:        $inchiostro;
+$body-secondary-color: $grigio;
+$link-color:        $copertina-chiara;
+$link-hover-color:  $copertina;
+$border-color:      $rigatura;
+
+$font-family-sans-serif: $font-sans;
+$font-size-base:         1.25rem;    // 20px: Alegreya Sans ha un occhio piccolo
+$font-size-sm:           1rem;
+$line-height-base:       1.55;
+$headings-font-family:   $font-serif;
+$headings-font-weight:   700;
+$headings-line-height:   1.1;
+$headings-color:         $inchiostro;
+$lead-font-size:         1.375rem;   // 22px
+$lead-font-weight:       400;
+
+// Scala tipografica (20, 22, 26, 36, 56)
+$h1-font-size: 3.5rem;
+$h2-font-size: 2.25rem;
+$h3-font-size: 1.625rem;
+$h4-font-size: 1.375rem;
+$h5-font-size: 1.25rem;
+$h6-font-size: 1rem;
+
+$border-radius:     .125rem;
+$border-radius-sm:  .125rem;
+$border-radius-lg:  .25rem;
+
+$grid-gutter-width: 2rem;
+$container-max-widths: (
+  sm:  540px,
+  md:  720px,
+  lg:  960px,
+  xl:  1140px,
+  xxl: 1240px
+);
+
+$btn-padding-y:     .7rem;
+$btn-padding-x:     1.5rem;
+$btn-font-weight:   500;
+$btn-font-size:     1.125rem;
+
+$input-bg:                 $carta-chiara;
+$input-border-color:       $rigatura-forte;
+$input-focus-border-color: $copertina;
+$input-padding-y:          .65rem;
+$form-label-font-weight:   500;
+$focus-ring-color:         rgba($copertina, .3);
+
+$table-bg:            transparent;
+$table-border-color:  $rigatura;
+$table-cell-padding-y: .6rem;
+$table-cell-padding-x: 0;

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tredici: previsione di cassa a 13 settimane | Demo di Roberto Gregori</title>
+  <meta name="description" content="Demo di un cruscotto di cassa a 13 settimane con assistente AI e simulazione di scenario, realizzata solo in HTML e CSS.">
+  <meta name="author" content="Roberto Gregori">
+
+  <!-- Open Graph: come appare la pagina quando la condividi su LinkedIn, WhatsApp, Facebook -->
+  <link rel="canonical" href="https://robertogregori.github.io/sito-personale/progetti/tredici.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Roberto Gregori">
+  <meta property="og:title" content="Tredici: cruscotto di cassa a 13 settimane (demo)">
+  <meta property="og:description" content="Il saldo previsto, la settimana critica e una simulazione di scenario. Solo HTML e CSS.">
+  <meta property="og:url" content="https://robertogregori.github.io/sito-personale/progetti/tredici.html">
+  <meta property="og:image" content="https://robertogregori.github.io/sito-personale/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Roberto Gregori davanti a un iceberg del ghiacciaio Upsala, accanto al titolo: per quarant’anni ho fatto quadrare i conti, ora li faccio parlare">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <meta name="theme-color" content="#0F3B2E">
+
+  <link rel="preload" href="../fonts/alegreya-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="tredici">
+  <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
+
+  <header class="tredici__barra">
+    <div class="container">
+      <span class="tredici__logo">Tredici</span>
+      <p class="tredici__avviso-demo">Demo con dati fittizi, realizzata solo in HTML e CSS. <a href="../progetti.html#tredici">Torna al progetto</a></p>
+    </div>
+  </header>
+
+  <main class="container" id="contenuto">
+    <div class="tredici__intestazione">
+      <h1>Previsione di cassa a 13 settimane</h1>
+      <p>Officine Rinaldi S.r.l., aggiornata al 20 novembre 2026</p>
+    </div>
+
+    <!-- I due radio pilotano lo scenario: devono stare prima della griglia (selettore ~) -->
+    <input class="tredici__scenario-input" type="radio" name="scenario" id="scenario-base" checked>
+    <input class="tredici__scenario-input" type="radio" name="scenario" id="scenario-anticipo">
+
+    <div class="tredici__griglia">
+
+      <section class="tredici__pannello tredici__kpi area-k1" aria-label="Saldo di cassa oggi">
+        <span class="tredici__kpi-etichetta">Saldo di cassa oggi</span>
+        <span class="tredici__kpi-valore">420.000 €</span>
+        <span class="tredici__kpi-nota">Conti correnti presso tre banche</span>
+      </section>
+
+      <section class="tredici__pannello tredici__kpi area-k2" aria-label="Punto più basso previsto">
+        <span class="tredici__kpi-etichetta">Punto più basso previsto</span>
+        <span class="tredici__kpi-valore"><span class="solo-base tono-allarme">128.000 €</span><span class="solo-alternativo tono-ok">172.000 €</span></span>
+        <span class="tredici__kpi-nota"><span class="solo-base">Settimana 7, dal 4 gennaio: sotto soglia</span><span class="solo-alternativo">Settimana 6, dal 28 dicembre: sopra soglia</span></span>
+      </section>
+
+      <section class="tredici__pannello tredici__kpi area-k3" aria-label="Incassi previsti">
+        <span class="tredici__kpi-etichetta">Incassi previsti</span>
+        <span class="tredici__kpi-valore">2,84 M€</span>
+        <span class="tredici__kpi-nota">212 fatture in scadenza nelle 13 settimane</span>
+      </section>
+
+      <section class="tredici__pannello tredici__kpi area-k4" aria-label="Pagamenti previsti">
+        <span class="tredici__kpi-etichetta">Pagamenti previsti</span>
+        <span class="tredici__kpi-valore">2,89 M€</span>
+        <span class="tredici__kpi-nota">Fornitori, personale, fisco e banche</span>
+      </section>
+
+      <section class="tredici__pannello area-grafico" aria-labelledby="titolo-grafico">
+        <h2 id="titolo-grafico">Saldo di cassa a fine settimana, in migliaia di euro</h2>
+        <!-- L’altezza di ogni barra arriva dalla proprietà personalizzata --saldo -->
+        <ol class="tredici__grafico">
+          <li class="tredici__barra-settimana" style="--saldo: 420"><span class="tredici__valore">420</span><span class="visually-hidden">Settimana 1: 420 mila euro</span></li>
+          <li class="tredici__barra-settimana" style="--saldo: 395"><span class="tredici__valore">395</span><span class="visually-hidden">Settimana 2: 395 mila euro</span></li>
+          <li class="tredici__barra-settimana" style="--saldo: 410"><span class="tredici__valore">410</span><span class="visually-hidden">Settimana 3: 410 mila euro</span></li>
+          <li class="tredici__barra-settimana" style="--saldo: 318"><span class="tredici__valore">318</span><span class="visually-hidden">Settimana 4: 318 mila euro</span></li>
+          <li class="tredici__barra-settimana" style="--saldo: 296"><span class="tredici__valore">296</span><span class="visually-hidden">Settimana 5: 296 mila euro</span></li>
+          <li class="tredici__barra-settimana" style="--saldo: 172"><span class="tredici__valore">172</span><span class="visually-hidden">Settimana 6: 172 mila euro</span></li>
+          <li class="tredici__barra-settimana is-sotto-soglia" style="--saldo: 128; --saldo-alt: 248"><span class="tredici__valore"><span class="solo-base">128</span><span class="solo-alternativo">248</span></span><span class="visually-hidden">Settimana 7: <span class="solo-base">128</span><span class="solo-alternativo">248</span> mila euro</span></li>
+          <li class="tredici__barra-settimana" style="--saldo: 214"><span class="tredici__valore">214</span><span class="visually-hidden">Settimana 8: 214 mila euro</span></li>
+          <li class="tredici__barra-settimana" style="--saldo: 236"><span class="tredici__valore">236</span><span class="visually-hidden">Settimana 9: 236 mila euro</span></li>
+          <li class="tredici__barra-settimana" style="--saldo: 271"><span class="tredici__valore">271</span><span class="visually-hidden">Settimana 10: 271 mila euro</span></li>
+          <li class="tredici__barra-settimana" style="--saldo: 302"><span class="tredici__valore">302</span><span class="visually-hidden">Settimana 11: 302 mila euro</span></li>
+          <li class="tredici__barra-settimana" style="--saldo: 338"><span class="tredici__valore">338</span><span class="visually-hidden">Settimana 12: 338 mila euro</span></li>
+          <li class="tredici__barra-settimana" style="--saldo: 372"><span class="tredici__valore">372</span><span class="visually-hidden">Settimana 13: 372 mila euro</span></li>
+        </ol>
+        <ol class="tredici__assi" aria-hidden="true">
+          <li>S1</li><li>S2</li><li>S3</li><li>S4</li><li>S5</li><li>S6</li><li>S7</li><li>S8</li><li>S9</li><li>S10</li><li>S11</li><li>S12</li><li>S13</li>
+        </ol>
+        <p class="tredici__legenda">La settimana 1 parte da lunedì 23 novembre. In rosso le settimane sotto la soglia minima di sicurezza di 150.000 €.</p>
+      </section>
+
+      <section class="tredici__pannello area-assistente" aria-labelledby="titolo-assistente">
+        <h2 id="titolo-assistente">Cosa dice l’assistente</h2>
+        <ul class="tredici__suggerimenti">
+          <li class="avviso-allarme"><strong>Settimana 7 sotto soglia.</strong> Tredicesime (15 dicembre), F24 (16 dicembre) e acconto IVA (28 dicembre) cadono a poche settimane l’una dall’altra: il saldo scende a 128.000 €.</li>
+          <li class="avviso-info"><strong>La contromisura più semplice.</strong> La fattura 214 di Cliente Alfa (120.000 €) scade il 15 gennaio. Se Alfa paga il 5 gennaio, il saldo resta sopra soglia per tutte le 13 settimane.</li>
+          <li class="avviso-ok"><strong>Riserva disponibile.</strong> Restano 200.000 € di fidi non utilizzati: una rete di sicurezza, non una soluzione.</li>
+        </ul>
+        <div class="tredici__dialogo">
+          <p><span class="tredici__chi">Domanda:</span> posso pagare subito il fornitore Beta per avere lo sconto?</p>
+          <p><span class="tredici__chi">Assistente:</span> meglio aspettare la settimana 9. Pagando oggi i 64.000 €, nella settimana 7 il saldo scenderebbe a 64.000 €; dalla settimana 9 resta sopra soglia anche dopo il pagamento.</p>
+        </div>
+      </section>
+
+      <section class="tredici__pannello area-scenario" aria-labelledby="titolo-scenario">
+        <h2 id="titolo-scenario">Prova uno scenario</h2>
+        <div class="tredici__scelte">
+          <label class="tredici__scelta" for="scenario-base">
+            <strong>Previsione attuale</strong>
+            <span>Gli incassi arrivano alle scadenze concordate.</span>
+          </label>
+          <label class="tredici__scelta" for="scenario-anticipo">
+            <strong>Anticipo dell’incasso Alfa</strong>
+            <span>120.000 € incassati il 5 gennaio invece del 15.</span>
+          </label>
+        </div>
+        <p class="tredici__legenda">Grafico e indicatori si aggiornano subito, senza JavaScript.</p>
+      </section>
+
+      <section class="tredici__pannello area-movimenti" aria-labelledby="titolo-movimenti">
+        <h2 id="titolo-movimenti">Movimenti principali previsti</h2>
+        <div class="tredici__scorri">
+          <table class="tredici__tabella">
+            <thead>
+              <tr><th scope="col">Data</th><th scope="col">Descrizione</th><th scope="col">Sett.</th><th scope="col">Importo</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>15/12</td><td>Tredicesime dei dipendenti</td><td>4</td><td class="uscita">−186.000 €</td></tr>
+              <tr><td>16/12</td><td>F24: ritenute e contributi</td><td>4</td><td class="uscita">−142.000 €</td></tr>
+              <tr><td>18/12</td><td>Incasso Cliente Gamma, fatture di ottobre</td><td>4</td><td class="entrata">+236.000 €</td></tr>
+              <tr><td>28/12</td><td>Acconto IVA</td><td>6</td><td class="uscita">−96.000 €</td></tr>
+              <tr><td>31/12</td><td>Rata del mutuo e interessi</td><td>6</td><td class="uscita">−58.000 €</td></tr>
+              <tr><td><span class="solo-base">15/01</span><span class="solo-alternativo">05/01</span></td><td>Incasso Cliente Alfa, fattura 214</td><td><span class="solo-base">8</span><span class="solo-alternativo">7</span></td><td class="entrata">+120.000 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>

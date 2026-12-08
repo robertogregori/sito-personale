@@ -1,0 +1,324 @@
+// =============================================================
+//  DEMO "TREDICI" – cruscotto di cassa a 13 settimane
+//  È un prodotto (fittizio) con identità propria, quindi ha una
+//  palette dedicata. Layout: CSS Grid con grid-template-areas.
+//  Il cambio di scenario funziona con due radio button e il
+//  selettore ~ : nessun JavaScript.
+// =============================================================
+
+$t-fondo:    #F2F4F6;
+$t-pannello: #FFFFFF;
+$t-testo:    #18222E;
+$t-tenue:    #5B6878;
+$t-linea:    #DDE2E8;
+$t-blu:      #1F4FB4;
+$t-blu-chiaro: #C9D6F2;
+$t-allarme:  #C23A12;
+$t-ok:       #23794F;
+$t-scala:    450;   // valore massimo dell'asse (migliaia di euro)
+$t-soglia:   150;   // soglia minima di sicurezza
+
+// Stati usati da indicatori e avvisi: un ciclo @each genera le classi
+$t-stati: (
+  "allarme": $t-allarme,
+  "ok":      $t-ok,
+  "info":    $t-blu
+);
+
+.tredici {
+  background: $t-fondo;
+  color: $t-testo;
+  font-size: 1.0625rem;   // interfaccia più densa del resto del sito
+  min-height: 100vh;
+  @include cifre-tabellari;
+
+  h1, h2, h3 { font-family: $font-sans; color: $t-testo; }
+
+  // Barra del prodotto
+  &__barra {
+    position: sticky;
+    top: 0;
+    z-index: $zindex-sticky;
+    background: $t-testo;
+    color: #fff;
+    padding-block: .9rem;
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1.5rem;
+    }
+
+    a { color: #fff; }
+  }
+
+  &__logo {
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: .01em;
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+
+    &::before {
+      content: "13";
+      display: inline-grid;
+      place-items: center;
+      width: 2rem; height: 2rem;
+      border-radius: .4rem;
+      background: $t-blu;
+      font-size: .95rem;
+    }
+  }
+
+  &__avviso-demo {
+    font-size: .95rem;
+    color: #C9D2DD;
+    margin: 0;
+  }
+
+  &__intestazione {
+    padding-block: 2rem 1.25rem;
+
+    h1 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.25rem); font-weight: 700; margin-bottom: .25rem; }
+    p  { color: $t-tenue; margin: 0; }
+  }
+
+  // Radio nascosti (restano accessibili da tastiera)
+  &__scenario-input { @include solo-lettori; }
+
+  // --- La griglia del cruscotto -----------------------------------
+  &__griglia {
+    display: grid;
+    gap: 1rem;
+    padding-bottom: 3rem;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "k1" "k2" "k3" "k4"
+      "grafico" "assistente" "scenario" "movimenti";
+
+    @include media-breakpoint-up(md) {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-areas:
+        "k1 k2"
+        "k3 k4"
+        "grafico grafico"
+        "assistente scenario"
+        "movimenti movimenti";
+    }
+
+    @include media-breakpoint-up(xl) {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-areas:
+        "k1 k2 k3 k4"
+        "grafico grafico grafico assistente"
+        "movimenti movimenti scenario assistente";
+    }
+  }
+
+  &__pannello {
+    background: $t-pannello;
+    border: 1px solid $t-linea;
+    border-radius: .5rem;
+    padding: 1.25rem 1.4rem;
+    min-width: 0;
+
+    h2 { font-size: 1.0625rem; font-weight: 700; margin-bottom: 1rem; }
+  }
+
+  // --- Indicatori -------------------------------------------------
+  &__kpi {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+  }
+  &__kpi-etichetta { color: $t-tenue; font-size: .95rem; }
+  &__kpi-valore   { font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem); font-weight: 700; line-height: 1.1; }
+  &__kpi-nota     { font-size: .9rem; color: $t-tenue; }
+
+  @each $nome, $colore in $t-stati {
+    .tono-#{$nome} { color: $colore; }
+  }
+
+  // --- Grafico a barre in puro CSS --------------------------------
+  &__grafico {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    align-items: end;
+    gap: .35rem;
+    height: 16rem;
+    margin: 0;
+    padding: 0 0 0 0;
+    list-style: none;
+    border-bottom: 1px solid $t-testo;
+
+    // Linea della soglia minima
+    &::after {
+      content: "Soglia minima 150 k€";
+      position: absolute;
+      left: 0; right: 0;
+      bottom: calc(#{$t-soglia} / #{$t-scala} * 100%);
+      border-top: 2px dashed $t-allarme;
+      font-size: .8rem;
+      color: $t-allarme;
+      text-align: right;
+      line-height: 1.6;
+      pointer-events: none;
+    }
+  }
+
+  &__barra-settimana {
+    position: relative;
+    height: calc(var(--saldo) / #{$t-scala} * 100%);
+    background: $t-blu-chiaro;
+    border-radius: .2rem .2rem 0 0;
+    transition: height .4s ease, background-color .4s ease;
+
+    &.is-sotto-soglia { background: $t-allarme; }
+  }
+
+  &__valore {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: .72rem;
+    color: $t-tenue;
+    margin-bottom: .15rem;
+    padding: 0 .2rem;
+    background: $t-pannello;   // resta leggibile anche sopra la linea della soglia
+    z-index: 1;
+    white-space: nowrap;
+
+    @include media-breakpoint-down(sm) { display: none; }
+  }
+
+  &__assi {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    gap: .35rem;
+    margin: .4rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: .8rem;
+    color: $t-tenue;
+    text-align: center;
+  }
+
+  &__legenda {
+    margin: 1rem 0 0;
+    font-size: .9rem;
+    color: $t-tenue;
+  }
+
+  // Valori alternativi: visibili solo nello scenario corrispondente
+  .solo-alternativo { display: none; }
+
+  // --- Assistente AI ----------------------------------------------
+  &__suggerimenti {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+
+    li {
+      padding: .8rem 0 .8rem .9rem;
+      border-left: 3px solid $t-linea;
+      margin-bottom: .6rem;
+      line-height: 1.45;
+    }
+
+    @each $nome, $colore in $t-stati {
+      .avviso-#{$nome} { border-left-color: $colore; }
+    }
+  }
+
+  &__dialogo {
+    background: $t-fondo;
+    border-radius: .5rem;
+    padding: 1rem;
+    font-size: .98rem;
+
+    p { margin-bottom: .5rem; }
+    p:last-child { margin-bottom: 0; }
+  }
+
+  &__chi { font-weight: 700; }
+
+  // --- Scenario -------------------------------------------------
+  &__scelte {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+
+  &__scelta {
+    display: block;
+    padding: .75rem 1rem;
+    border: 1px solid $t-linea;
+    border-radius: .4rem;
+    cursor: pointer;
+    transition: border-color .2s ease, background-color .2s ease;
+
+    strong { display: block; }
+    span   { font-size: .92rem; color: $t-tenue; }
+
+    &:hover { border-color: $t-blu; }
+  }
+
+  // --- Tabella movimenti ----------------------------------------
+  &__tabella {
+    width: 100%;
+    font-size: .98rem;
+
+    th { color: $t-tenue; font-weight: 500; text-align: left; padding: .4rem .5rem .4rem 0; border-bottom: 1px solid $t-linea; }
+    td { padding: .55rem .5rem .55rem 0; border-bottom: 1px solid $t-linea; }
+    th:last-child, td:last-child { text-align: right; padding-right: 0; }
+    .uscita  { color: $t-allarme; }
+    .entrata { color: $t-ok; }
+  }
+
+  &__scorri { overflow-x: auto; }
+
+  // --- Collegamenti tra scenario (radio) e cruscotto ---------------
+  // Scenario base selezionato: evidenzia la scelta
+  #scenario-base:checked ~ &__griglia label[for="scenario-base"],
+  #scenario-anticipo:checked ~ &__griglia label[for="scenario-anticipo"] {
+    border-color: $t-blu;
+    background: rgba($t-blu, .06);
+    box-shadow: inset 3px 0 0 $t-blu;
+  }
+
+  // Scenario "anticipo incasso": cambiano barre e indicatori
+  #scenario-anticipo:checked ~ &__griglia {
+    .tredici__barra-settimana {
+      height: calc(var(--saldo-alt, var(--saldo)) / #{$t-scala} * 100%);
+      &.is-sotto-soglia { background: $t-blu-chiaro; }
+    }
+    .solo-base { display: none; }
+    .solo-alternativo { display: inline; }
+  }
+
+  // Anello di focus visibile sulla scelta quando si usa la tastiera
+  &:has(#scenario-base:focus-visible) label[for="scenario-base"],
+  &:has(#scenario-anticipo:focus-visible) label[for="scenario-anticipo"] {
+    outline: 3px solid rgba($t-blu, .5);
+    outline-offset: 2px;
+  }
+}
+
+// Posizionamento nelle aree della griglia
+.area-k1 { grid-area: k1; }
+.area-k2 { grid-area: k2; }
+.area-k3 { grid-area: k3; }
+.area-k4 { grid-area: k4; }
+.area-grafico    { grid-area: grafico; }
+.area-assistente { grid-area: assistente; }
+.area-scenario   { grid-area: scenario; }
+.area-movimenti  { grid-area: movimenti; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tredici__barra-settimana { transition: none; }
+}

@@ -1,0 +1,35 @@
+// =============================================================
+//  FONT (ospitati nel sito, non su Google Fonts)
+//  Alegreya + Alegreya Sans, licenza SIL Open Font License.
+//  Ospitarli in locale evita richieste a server esterni:
+//  più veloce e più rispettoso della privacy (GDPR).
+// =============================================================
+
+$font-path: "../fonts" !default;
+
+@mixin font-locale($famiglia, $file, $peso, $stile: normal) {
+  @font-face {
+    font-family: $famiglia;
+    src: url("#{$font-path}/#{$file}.woff2") format("woff2");
+    font-weight: $peso;
+    font-style: $stile;
+    font-display: swap;
+  }
+}
+
+// Mappa: file => (famiglia, peso, stile). Un ciclo @each genera i @font-face.
+$font-locali: (
+  "alegreya-latin-400-normal":       ("Alegreya", 400, normal),
+  "alegreya-latin-400-italic":       ("Alegreya", 400, italic),
+  "alegreya-latin-600-normal":       ("Alegreya", 600, normal),
+  "alegreya-latin-700-normal":       ("Alegreya", 700, normal),
+  "alegreya-latin-800-normal":       ("Alegreya", 800, normal),
+  "alegreya-sans-latin-400-normal":  ("Alegreya Sans", 400, normal),
+  "alegreya-sans-latin-400-italic":  ("Alegreya Sans", 400, italic),
+  "alegreya-sans-latin-500-normal":  ("Alegreya Sans", 500, normal),
+  "alegreya-sans-latin-700-normal":  ("Alegreya Sans", 700, normal)
+);
+
+@each $file, $dati in $font-locali {
+  @include font-locale(nth($dati, 1), $file, nth($dati, 2), nth($dati, 3));
+}

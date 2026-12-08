@@ -1,0 +1,24 @@
+// =============================================================
+//  FOGLIO DI STILE PRINCIPALE
+//  Compilazione:  npm run build   (oppure npm run watch)
+//  Risultato:     css/style.css
+// =============================================================
+
+// 1. Framework: Bootstrap 5 con le mie variabili
+@import "bootstrap";
+
+// 2. Strumenti propri
+@import "mixins";
+@import "fonts";
+
+// 3. Stili del sito, un file per area
+@import "base";
+@import "nav";
+@import "hero";
+@import "sections";
+@import "projects";
+@import "cv";
+@import "forms";
+@import "footer";
+@import "demo";
+@import "print";

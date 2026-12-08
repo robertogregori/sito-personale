@@ -1,0 +1,132 @@
+// =============================================================
+//  BASE
+// =============================================================
+
+html { scroll-padding-top: 5rem; } // le ancore non finiscono sotto il menu sticky
+
+body {
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+p, li { text-wrap: pretty; }
+
+a {
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+  &:hover { text-decoration-thickness: 2px; }
+}
+
+:focus-visible {
+  outline: 3px solid $ghiaccio;
+  outline-offset: 3px;
+}
+
+::selection { background: rgba($ghiaccio, .45); }
+
+img { max-width: 100%; height: auto; }
+
+// Link "salta al contenuto" per chi naviga con la tastiera
+.salta-contenuto {
+  position: absolute;
+  left: 1rem; top: -4rem;
+  z-index: $zindex-fixed + 10;
+  padding: .6rem 1rem;
+  background: $ghiaccio; color: $copertina;
+  text-decoration: none;
+  &:focus { top: 1rem; }
+}
+
+// --- Sezioni --------------------------------------------------
+.sezione {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+
+  &--bianca { background: $carta-chiara; }
+  &--scura  { @include fondo-copertina; }
+
+  &__titolo {
+    font-size: clamp(2.25rem, 1.3rem + 3vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.02;
+    margin-bottom: 1.25rem;
+  }
+
+  &__intro {
+    max-width: 36rem;
+    color: $grigio;
+    font-size: $lead-font-size;
+    margin-bottom: 3rem;
+  }
+
+  &--scura &__intro { color: rgba($carta, .78); }
+}
+
+// Testo lungo: righe di lunghezza comoda
+.prosa {
+  max-width: 38rem;
+  p { margin-bottom: 1.1em; }
+}
+
+.cifre { @include cifre-tabellari; }
+
+// --- Pulsanti: rifiniture sopra Bootstrap ---------------------
+.btn {
+  letter-spacing: .01em;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.btn-outline-primary {
+  --bs-btn-hover-bg: #{$copertina};
+  --bs-btn-hover-color: #{$carta};
+}
+
+// Pulsante blu ghiaccio, per i fondi verde scuro
+.btn-ghiaccio {
+  --bs-btn-color: #{$copertina-scura};
+  --bs-btn-bg: #{$ghiaccio};
+  --bs-btn-border-color: #{$ghiaccio};
+  --bs-btn-hover-color: #{$copertina-scura};
+  --bs-btn-hover-bg: #{lighten($ghiaccio, 8%)};
+  --bs-btn-hover-border-color: #{lighten($ghiaccio, 8%)};
+  --bs-btn-active-bg: #{lighten($ghiaccio, 12%)};
+  --bs-btn-active-color: #{$copertina-scura};
+}
+
+// Pulsante con bordo chiaro, per i fondi verde scuro
+.btn-carta {
+  --bs-btn-color: #{$carta};
+  --bs-btn-border-color: #{rgba($carta, .55)};
+  --bs-btn-hover-color: #{$copertina};
+  --bs-btn-hover-bg: #{$carta};
+  --bs-btn-hover-border-color: #{$carta};
+  --bs-btn-active-bg: #{$carta};
+  --bs-btn-active-color: #{$copertina};
+}
+
+// --- Intestazione delle pagine interne ------------------------
+.testata {
+  @include fondo-copertina;
+  @include carta-rigata(2.25rem, $ghiaccio, .1);
+  padding-block: clamp(3.5rem, 8vw, 6rem) clamp(3rem, 6vw, 4.5rem);
+  border-bottom: 4px double $rosso-chiaro;
+
+  &__titolo {
+    font-size: clamp(2.75rem, 1.5rem + 4.5vw, 5.25rem);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 1.25rem;
+  }
+
+  &__sottotitolo {
+    font-size: $lead-font-size;
+    color: rgba($carta, .82);
+    max-width: 40rem;
+    margin-bottom: 0;
+  }
+}

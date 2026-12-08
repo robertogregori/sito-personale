@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progetti | Roberto Gregori</title>
+  <meta name="description" content="Due prototipi tra finanza e web: un assistente AI che spiega il bilancio e un cruscotto di cassa a 13 settimane realizzato in HTML e CSS.">
+  <meta name="author" content="Roberto Gregori">
+
+  <!-- Open Graph: come appare la pagina quando la condividi su LinkedIn, WhatsApp, Facebook -->
+  <link rel="canonical" href="https://robertogregori.github.io/sito-personale/progetti.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Roberto Gregori">
+  <meta property="og:title" content="Progetti di Roberto Gregori: finanza, web e AI">
+  <meta property="og:description" content="Bilancio Parlante e Tredici: problemi reali della finanza d’impresa, risolti con il web.">
+  <meta property="og:url" content="https://robertogregori.github.io/sito-personale/progetti.html">
+  <meta property="og:image" content="https://robertogregori.github.io/sito-personale/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Roberto Gregori davanti a un iceberg del ghiacciaio Upsala, accanto al titolo: per quarant’anni ho fatto quadrare i conti, ora li faccio parlare">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="theme-color" content="#0F3B2E">
+
+  <link rel="preload" href="fonts/alegreya-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
+
+  <!-- Menu sticky: su mobile si apre con il checkbox, senza JavaScript -->
+  <header class="menu">
+    <nav class="container menu__interno" aria-label="Navigazione principale">
+      <a class="menu__marchio" href="index.html"><img src="img/favicon.svg" alt="" width="32" height="32">Roberto Gregori</a>
+      <input class="menu__interruttore" type="checkbox" id="menu-interruttore" aria-label="Apri o chiudi il menu">
+      <label class="menu__hamburger" for="menu-interruttore" aria-hidden="true"><span></span><span></span><span></span></label>
+      <ul class="menu__voci">
+        <li><a class="menu__link" href="index.html">Home</a></li>
+        <li><a class="menu__link" href="progetti.html" aria-current="page">Progetti</a></li>
+        <li><a class="menu__link" href="cv.html">CV</a></li>
+        <li><a class="menu__link menu__link--contatto" href="contatti.html">Contattami</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenuto">
+
+    <header class="testata">
+      <div class="container">
+        <h1 class="testata__titolo">Progetti</h1>
+        <p class="testata__sottotitolo">Due prototipi che ho progettato e realizzato per mostrare come lavoro. Aziende, marchi e dati sono di fantasia; i problemi che risolvono sono quelli che ho incontrato in quarant’anni di finanza d’impresa.</p>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- Progetto 1 -->
+      <article class="caso" id="bilancio-parlante" aria-labelledby="titolo-bilancio">
+        <figure class="caso__media">
+          <img src="img/progetto-bilancio-parlante.jpg" alt="Schermata del prototipo Bilancio Parlante: indicatori di bilancio di un’azienda fittizia a sinistra, spiegazione in linguaggio semplice a destra" width="1440" height="900">
+          <figcaption>Il prototipo: gli indicatori a sinistra, la spiegazione a destra, ogni frase collegata al suo numero.</figcaption>
+        </figure>
+        <div class="caso__testo">
+          <h2 class="caso__titolo" id="titolo-bilancio">Bilancio Parlante</h2>
+          <p class="caso__tipo">Prototipo di prodotto e interfaccia web, 2026</p>
+          <dl class="caso__schede">
+            <div>
+              <dt>Il problema</dt>
+              <dd>Molti piccoli imprenditori ricevono dal proprio commercialista il bilancio una volta l’anno, in formati spesso poco chiari. I numeri del bilancio devono essere resi intelligibili e trasparenti verso una platea di interlocutori: soci, banche, clienti, fornitori, potenziali investitori, autorità fiscali. Intanto il Codice della crisi d’impresa chiede assetti organizzativi capaci di cogliere per tempo i segnali di difficoltà.</dd>
+            </div>
+            <div>
+              <dt>La soluzione</dt>
+              <dd>Si carica il bilancio; l’assistente calcola gli indicatori chiave (margini, situazione finanziaria, tempi di incasso e di pagamento, rotazione del magazzino e tanti altri indicatori) e li spiega con frasi brevi. Ogni frase rimanda al numero da cui nasce, così nessuna affermazione resta senza fonte.</dd>
+            </div>
+            <div>
+              <dt>Il mio ruolo</dt>
+              <dd>Ho scelto gli indicatori e la logica di lettura, scritto i testi di esempio e progettato l’interfaccia, dalla struttura alla grafica.</dd>
+            </div>
+            <div>
+              <dt>Il principio</dt>
+              <dd>Un’intelligenza artificiale che parla di numeri deve sempre mostrare il numero. La fiducia nasce dalla tracciabilità: è la stessa regola che applico da revisore.</dd>
+            </div>
+          </dl>
+          <ul class="caso__strumenti" aria-label="Competenze usate">
+            <li>Progettazione dell’esperienza utente</li>
+            <li>HTML e CSS</li>
+            <li>Progettazione dei prompt</li>
+            <li>Analisi di bilancio</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Progetto 2 -->
+      <article class="caso caso--invertito" id="tredici" aria-labelledby="titolo-tredici">
+        <figure class="caso__media">
+          <a href="progetti/tredici.html"><img src="img/progetto-tredici.jpg" alt="Cruscotto Tredici: indicatori di cassa, grafico a barre delle 13 settimane con la settimana critica in rosso, pannello dell’assistente" width="1440" height="900" loading="lazy"></a>
+          <figcaption>La demo è navigabile: apri il cruscotto e prova a cambiare scenario.</figcaption>
+        </figure>
+        <div class="caso__testo">
+          <h2 class="caso__titolo" id="titolo-tredici">Tredici</h2>
+          <p class="caso__tipo">Demo funzionante in HTML e CSS, 2026</p>
+          <dl class="caso__schede">
+            <div>
+              <dt>Il problema</dt>
+              <dd>Una tensione di liquidità raramente arriva all’improvviso: si vede settimane prima, se qualcuno guarda. L’ho imparato gestendo una crisi aziendale. Ma il classico file Excel di tesoreria lo aggiorna e lo capisce una persona sola.</dd>
+            </div>
+            <div>
+              <dt>La soluzione</dt>
+              <dd>Un cruscotto che mostra il saldo di cassa previsto per le prossime 13 settimane, evidenzia la settimana critica e la spiega: tredicesime, F24 e acconto IVA nello stesso mese. L’assistente propone una contromisura e si può simulare l’effetto di un incasso anticipato.</dd>
+            </div>
+            <div>
+              <dt>Il mio ruolo</dt>
+              <dd>Ho impostato il modello di previsione e costruito l’interfaccia: griglia del cruscotto in CSS Grid, grafico a barre e cambio di scenario realizzati senza una riga di JavaScript.</dd>
+            </div>
+            <div>
+              <dt>Perché senza JavaScript</dt>
+              <dd>Una pagina fatta solo di HTML e CSS è leggera, si apre ovunque e non ha nulla da aggiornare: per un cruscotto da consultare ogni lunedì mattina è un vantaggio.</dd>
+            </div>
+          </dl>
+          <ul class="caso__strumenti" aria-label="Competenze usate">
+            <li>CSS Grid</li>
+            <li>Proprietà personalizzate CSS</li>
+            <li>Sass</li>
+            <li>Bootstrap 5</li>
+            <li>Design responsive</li>
+          </ul>
+          <a class="btn btn-primary" href="progetti/tredici.html">Apri la demo</a>
+        </div>
+      </article>
+
+    </div>
+
+    <section class="invito" aria-labelledby="titolo-invito">
+      <div class="container">
+        <div>
+          <h2 class="invito__titolo" id="titolo-invito">Hai un problema simile nella tua azienda?</h2>
+          <p>Spesso basta una conversazione per capire se un cruscotto o un assistente possono aiutare davvero.</p>
+        </div>
+        <div class="invito__azione">
+          <a class="btn btn-primary btn-lg" href="contatti.html">Parliamone</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="chiusura">
+    <div class="container">
+      <div class="chiusura__griglia">
+        <div>
+          <p class="chiusura__nome">Roberto Gregori</p>
+          <p class="chiusura__descrizione">Dottore commercialista e revisore legale a Milano. Siti, cruscotti e strumenti di AI per chi lavora con i numeri.</p>
+        </div>
+        <nav aria-label="Pagine del sito">
+          <ul class="chiusura__elenco">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="progetti.html">Progetti</a></li>
+            <li><a href="cv.html">CV</a></li>
+            <li><a href="contatti.html">Contattami</a></li>
+          </ul>
+        </nav>
+        <ul class="chiusura__elenco chiusura__social">
+          <li><a href="https://www.linkedin.com/in/roberto-gregori-4479a8113" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></li>
+          <li><a href="https://github.com/robertogregori" rel="me noopener" target="_blank"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></li>
+        </ul>
+      </div>
+      <div class="chiusura__note">
+        <p>© 2026 Roberto Gregori</p>
+        <p>Scritto a mano in HTML e Sass, con Bootstrap 5. Nessun template.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

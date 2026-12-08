@@ -1,0 +1,143 @@
+// =============================================================
+//  PAGINA CV
+//  Impaginata come un "libro giornale": a sinistra la data,
+//  separata dalla doppia riga rossa, a destra la registrazione.
+//  Layout generale in CSS Grid, voci in Flexbox su mobile.
+// =============================================================
+
+// Intestazione con la foto
+.testata--cv .container {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+  align-items: end;
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+.testata__foto {
+  width: 9rem;
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 197 / 268;
+    object-fit: cover;
+    border: 4px solid $carta;
+    box-shadow: 8px 8px 0 $ghiaccio;
+  }
+}
+
+.testata__albi {
+  margin: 1.25rem 0 0;
+  color: $ghiaccio;
+  font-weight: 500;
+}
+
+.cv {
+  display: grid;
+  gap: 3rem 5rem;
+  padding-block: clamp(3rem, 6vw, 5rem);
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  &__titolo-sezione {
+    font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem);
+    font-weight: 800;
+    padding-bottom: .6rem;
+    margin-bottom: 0;
+    border-bottom: 2px solid $inchiostro;
+  }
+
+  &__blocco + &__blocco { margin-top: 3.5rem; }
+}
+
+// Una registrazione del libro giornale
+.registrazione {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid $rigatura-forte;
+
+  @include media-breakpoint-up(md) {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+  }
+
+  &__data {
+    @include cifre-tabellari;
+    color: $copertina-chiara;
+    font-weight: 700;
+
+    @include media-breakpoint-up(md) {
+      padding: 1.6rem 1rem 1.5rem 0;
+      border-right: 4px double $rosso;
+    }
+  }
+
+  &__corpo {
+    @include media-breakpoint-up(md) { padding: 1.5rem 0 1.5rem 1.5rem; }
+  }
+
+  &__ruolo {
+    font-size: $h4-font-size;
+    margin-bottom: .15rem;
+  }
+
+  &__azienda {
+    font-style: italic;
+    color: $copertina-chiara;
+    margin-bottom: .6rem;
+  }
+
+  ul {
+    padding-left: 1.1rem;
+    margin-bottom: 0;
+  }
+
+  li { margin-bottom: .3rem; }
+  li::marker { color: $rosso; }
+
+  p:last-child { margin-bottom: 0; }
+}
+
+// Colonna laterale
+.cv-lato {
+  &__elenco {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .65rem 0;
+      border-bottom: 1px solid $rigatura;
+    }
+
+    span:last-child:not(:first-child) {
+      color: $grigio;
+      text-align: right;
+      white-space: nowrap;
+    }
+  }
+
+  &__testo {
+    padding-top: 1rem;
+    margin-bottom: 0;
+  }
+}
+
+.cv-stampa {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  color: rgba($carta, .7);
+}

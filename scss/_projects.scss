@@ -1,0 +1,104 @@
+// =============================================================
+//  PAGINA PROGETTI (casi di studio)
+//  Layout con CSS Grid: immagine e testo si alternano.
+// =============================================================
+
+.caso {
+  display: grid;
+  gap: 2rem 4rem;
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  // Su schermi stretti: una colonna, immagine sopra e testo sotto.
+  // Le aree vanno dichiarate anche qui: senza, immagine e testo
+  // finirebbero nella stessa cella e si sovrapporrebbero.
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "media" "testo";
+
+  & + & { border-top: 1px solid $rigatura-forte; }
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: 7fr 5fr;
+    grid-template-areas: "media testo";
+    align-items: start;
+
+    &--invertito {
+      grid-template-columns: 5fr 7fr;
+      grid-template-areas: "testo media";
+    }
+  }
+
+  &__media {
+    grid-area: media;
+    margin: 0;
+
+    @include media-breakpoint-up(lg) {
+      position: sticky;
+      top: 6rem;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      border: 1px solid $rigatura-forte;
+      background: $carta-chiara;
+      box-shadow: 12px 12px 0 $copertina;
+    }
+
+    figcaption {
+      margin-top: 1.5rem;
+      font-size: 1.0625rem;
+      color: $grigio;
+      font-style: italic;
+    }
+  }
+
+  &__testo { grid-area: testo; }
+
+  &__titolo {
+    font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem);
+    font-weight: 800;
+    margin-bottom: .35rem;
+  }
+
+  &__tipo {
+    color: $grigio;
+    margin-bottom: 1.75rem;
+  }
+
+  // Le voci del caso (Problema, Soluzione, Ruolo...) come righe di un registro
+  &__schede {
+    margin: 0 0 2rem;
+    border-top: 2px solid $inchiostro;
+
+    div {
+      padding: 1rem 0;
+      border-bottom: 1px solid $rigatura;
+    }
+
+    dt {
+      font-family: $font-serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.25rem;
+      color: $copertina-chiara;
+      margin-bottom: .2rem;
+    }
+
+    dd { margin: 0; }
+  }
+
+  &__strumenti {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+
+    li {
+      padding: .2rem .7rem;
+      border: 1px solid $rigatura-forte;
+      background: $carta-chiara;
+      font-size: 1.0625rem;
+    }
+  }
+}

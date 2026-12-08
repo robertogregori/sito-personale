@@ -1,0 +1,19 @@
+{
+  "name": "sito-personale",
+  "version": "1.0.0",
+  "description": "Sito personale in HTML e Sass con Bootstrap 5 personalizzato",
+  "scripts": {
+    "build": "sass scss/main.scss css/style.css --load-path=node_modules --style=compressed --no-source-map --quiet-deps --silence-deprecation=import --silence-deprecation=global-builtin --silence-deprecation=color-functions",
+    "watch": "sass scss/main.scss css/style.css --load-path=node_modules --watch --quiet-deps --silence-deprecation=import --silence-deprecation=global-builtin --silence-deprecation=color-functions"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@fontsource/alegreya": "^5.3.0",
+    "@fontsource/alegreya-sans": "^5.3.0",
+    "bootstrap": "^5.3.9",
+    "sass": "^1.108.2"
+  },
+  "private": true
+}

@@ -1,0 +1,318 @@
+// =============================================================
+//  SEZIONI DELLA HOME
+// =============================================================
+
+// --- Chi sono: foto che esce dal bordo sinistro, accanto al testo ---
+.diviso {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: $carta-chiara;
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 34rem;
+  }
+
+  &__foto {
+    position: relative;
+    margin: 0;
+    min-height: 20rem;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 30% 40%;   // il viso resta sempre in vista
+    }
+
+    figcaption {
+      position: absolute;
+      left: 0; bottom: 0;
+      padding: .6rem 1.1rem;
+      background: rgba($copertina-scura, .82);
+      color: $carta;
+      font-style: italic;
+      font-size: 1rem;
+    }
+  }
+
+  &__testo {
+    padding: clamp(3rem, 7vw, 5.5rem) max(1rem, 5vw);
+
+    @include media-breakpoint-up(lg) {
+      padding-inline: 4rem max(2rem, calc((100vw - 1240px) / 2 + 1rem));
+      align-self: center;
+    }
+  }
+}
+
+// --- Il registro della carriera --------------------------------
+.registro {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid $inchiostro;
+
+  &__voce {
+    --colonna-anno: 5.5rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--colonna-anno) minmax(0, 1fr);
+    align-items: baseline;
+    border-bottom: 1px solid $rigatura-forte;
+
+    @include media-breakpoint-up(md) {
+      --colonna-anno: 9rem;
+      grid-template-columns: var(--colonna-anno) minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    // La doppia riga rossa verticale, continua per tutta l'altezza della riga
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      left: calc(var(--colonna-anno) - 4px);
+      border-left: 4px double $rosso;
+    }
+  }
+
+  &__anno {
+    grid-row: 1 / span 2;
+    @include media-breakpoint-up(md) { grid-row: 1; }
+    @include cifre-tabellari;
+    font-family: $font-serif;
+    font-weight: 800;
+    font-size: clamp(1.625rem, 1rem + 2vw, 2.75rem);
+    line-height: 1;
+    color: $copertina;
+    padding: 1.15rem 1rem 1.15rem 0;
+    margin: 0;
+  }
+
+  // Anno di fine, quando l'esperienza è conclusa: più piccolo, sotto l'anno d'inizio
+  &__fine {
+    display: block;
+    margin-top: .3rem;
+    font-size: max(.5em, 1rem);
+    font-weight: 700;
+    color: $grigio;
+  }
+
+  &__azienda {
+    font-size: $h4-font-size;
+    font-weight: 700;
+    margin: 0;
+    padding: 1.15rem 0 .2rem 1.25rem;
+
+    @include media-breakpoint-up(md) { padding: 1.15rem 1.5rem; }
+  }
+
+  &__ruolo {
+    grid-column: 2;
+    margin: 0;
+    padding: 0 0 1.15rem 1.25rem;
+    color: $grigio;
+
+    @include media-breakpoint-up(md) {
+      grid-column: 3;
+      grid-row: 1;
+      padding: 1.15rem 0;
+      color: $inchiostro;
+    }
+  }
+
+  // Piccola etichetta per le esperienze nel mondo del web
+  &__segno {
+    font-family: $font-sans;
+    font-size: .95rem;
+    font-weight: 500;
+    vertical-align: .25em;
+    margin-left: .35rem;
+    padding: .05rem .45rem;
+    background: $ghiaccio;
+    color: $copertina-scura;
+  }
+}
+
+// --- Con chi lavoro: tre colonne sul verde ----------------------
+.pubblico {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  border-top: 4px solid $carta;
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__voce {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba($ghiaccio, .25);
+
+    @include media-breakpoint-up(lg) {
+      padding: 2.25rem 2.25rem 0;
+      border-bottom: 0;
+      & + & { border-left: 1px solid rgba($ghiaccio, .3); }
+      &:first-child { padding-left: 0; }
+      &:last-child  { padding-right: 0; }
+    }
+  }
+
+  &__chi {
+    font-size: clamp(1.625rem, 1.2rem + 1vw, 2rem);
+    font-weight: 800;
+    margin: 0;
+  }
+
+  &__bisogno {
+    margin: 0;
+    color: rgba($carta, .82);
+  }
+
+  &__offerta {
+    margin: auto 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba($ghiaccio, .4);
+    color: $ghiaccio;
+    font-weight: 500;
+  }
+}
+
+// --- Competenze: due "prospetti" affiancati -----------------------
+.prospetto {
+  @include cifre-tabellari;
+  margin-bottom: 0;
+
+  caption {
+    caption-side: top;
+    padding: 0 0 .75rem;
+    font-family: $font-serif;
+    font-size: $h3-font-size;
+    font-weight: 700;
+    color: $inchiostro;
+  }
+
+  thead th {
+    font-weight: 500;
+    font-size: 1.0625rem;
+    color: $grigio;
+    border-bottom: 2px solid $inchiostro;
+  }
+
+  // La colonna degli importi, separata dalla doppia riga rossa
+  th:last-child,
+  td:last-child {
+    text-align: right;
+    width: 7.5rem;
+    padding-left: 1rem;
+    border-left: 4px double rgba($rosso, .75);
+  }
+
+  tfoot td,
+  tfoot th {
+    border-bottom: 0;
+    padding-top: .8rem;
+    font-weight: 700;
+  }
+
+  tfoot td:last-child span {
+    @include doppia-riga;
+    padding-bottom: .1rem;
+  }
+
+  &__nota {
+    margin-top: 1rem;
+    font-style: italic;
+    color: $grigio;
+  }
+
+  // Variante a una sola colonna, senza importi
+  &--semplice {
+    th:last-child,
+    td:last-child {
+      text-align: left;
+      width: auto;
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+}
+
+// --- Anteprima progetti ------------------------------------------
+.anteprima {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  &__immagine {
+    display: block;
+    margin-bottom: 1.5rem;
+    border: 1px solid $rigatura-forte;
+    background: $carta;
+    overflow: hidden;
+    box-shadow: 10px 10px 0 $copertina;   // un'ombra piena, come un timbro
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top left;
+      transition: transform .3s ease;
+    }
+    &:hover img { transform: scale(1.02); }
+  }
+
+  &__titolo {
+    font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem);
+    font-weight: 800;
+    margin: .75rem 0 .4rem;
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: $copertina-chiara; text-decoration: underline; }
+  }
+
+  &__tipo {
+    font-size: 1.0625rem;
+    color: $grigio;
+    margin-bottom: .75rem;
+  }
+
+  p:last-child { margin-bottom: 0; }
+}
+
+// --- Invito finale: fascia blu ghiaccio -------------------------
+.invito {
+  background: $ghiaccio;
+  color: $copertina-scura;
+  padding-block: clamp(4rem, 9vw, 6.5rem);
+
+  .container {
+    display: grid;
+    gap: 2rem 4rem;
+    @include media-breakpoint-up(lg) {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      align-items: end;
+    }
+  }
+
+  &__titolo {
+    color: $copertina-scura;
+    font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4rem);
+    font-weight: 800;
+    line-height: 1.02;
+    max-width: 21ch;
+    margin-bottom: 1rem;
+  }
+
+  p { max-width: 36rem; margin-bottom: 0; font-size: $lead-font-size; }
+
+  &__azione {
+    @include media-breakpoint-up(lg) { justify-self: end; }
+  }
+}

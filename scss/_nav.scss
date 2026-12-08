@@ -1,0 +1,130 @@
+// =============================================================
+//  MENU STICKY
+//  Resta in cima allo schermo (position: sticky) su ogni
+//  dispositivo. Su mobile si apre con un "checkbox hack":
+//  solo HTML e CSS, nessuna riga di JavaScript.
+// =============================================================
+
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: $zindex-sticky;
+  background: rgba($copertina-scura, .96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba($ghiaccio, .18);
+  color: $carta;
+
+  &__interno {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.5rem;
+  }
+
+  // Logo + nome
+  &__marchio {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    font-family: $font-serif;
+    font-size: 1.4375rem;
+    font-weight: 700;
+    color: $carta;
+    text-decoration: none;
+    img { width: 2rem; height: 2rem; }
+    &:hover { color: $ghiaccio; }
+  }
+
+  // Il checkbox è nascosto alla vista ma resta raggiungibile da tastiera
+  &__interruttore { @include solo-lettori; }
+
+  // Pulsante "hamburger"
+  &__hamburger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 2.75rem; height: 2.75rem;
+    padding: .6rem;
+    margin-right: -.6rem;
+    cursor: pointer;
+
+    span {
+      display: block;
+      height: 2px;
+      background: $carta;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    @include media-breakpoint-up(md) { display: none; }
+  }
+
+  &__interruttore:focus-visible + &__hamburger {
+    outline: 3px solid $ghiaccio;
+    outline-offset: 2px;
+  }
+
+  // Le tre lineette diventano una X quando il menu è aperto
+  &__interruttore:checked + &__hamburger {
+    span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    span:nth-child(2) { opacity: 0; }
+    span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  }
+
+  // Voci di menu
+  &__voci {
+    display: none;
+    flex-basis: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 1.25rem;
+
+    @include media-breakpoint-up(md) {
+      display: flex;
+      flex-basis: auto;
+      align-items: center;
+      gap: .25rem;
+      padding: 0;
+    }
+  }
+
+  @include media-breakpoint-down(md) {
+    &__interruttore:checked ~ &__voci { display: block; }
+  }
+
+  &__link {
+    display: block;
+    padding: .9rem 0;
+    border-bottom: 1px solid rgba($ghiaccio, .18);
+    color: $carta;
+    font-weight: 500;
+    text-decoration: none;
+
+    @include media-breakpoint-up(md) {
+      padding: .4rem .85rem;
+      border-bottom: 0;
+    }
+
+    &:hover { color: $ghiaccio; text-decoration: underline; }
+
+    // Pagina corrente: la doppia riga dei totali
+    &[aria-current="page"] {
+      color: $carta;
+      text-decoration: underline double $rosso-chiaro;
+      text-decoration-thickness: auto;
+      text-underline-offset: .32em;
+    }
+  }
+
+  &__link--contatto {
+    @include media-breakpoint-up(md) {
+      margin-left: .75rem;
+      padding-inline: 1.1rem;
+      background: $ghiaccio;
+      color: $copertina-scura;
+      &:hover { background: lighten($ghiaccio, 8%); color: $copertina-scura; text-decoration: none; }
+      &[aria-current="page"] { color: $copertina-scura; text-decoration: none; box-shadow: inset 0 -4px 0 $rosso-chiaro; }
+    }
+  }
+}

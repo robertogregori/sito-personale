@@ -1,0 +1,84 @@
+// =============================================================
+//  PAGINA CONTATTI E FORM
+// =============================================================
+
+.contatti {
+  display: grid;
+  gap: 3rem 5rem;
+  padding-block: clamp(3rem, 6vw, 5rem);
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  &__lato h2 {
+    font-size: $h3-font-size;
+    margin-bottom: 1rem;
+  }
+
+  &__lato ul {
+    padding-left: 1.1rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.modulo {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: $carta-chiara;
+  border: 1px solid $rigatura-forte;
+  border-top: 6px solid $copertina;
+
+  .form-label { margin-bottom: .35rem; }
+
+  // Avviso in testa al modulo dimostrativo
+  &__avviso {
+    margin: 0 0 1.75rem;
+    padding: .85rem 1rem;
+    background: rgba($ghiaccio, .3);
+    border-left: 4px solid $copertina;
+  }
+
+  // L'asterisco dei campi obbligatori
+  .obbligatorio { color: $rosso; }
+
+  .form-text { color: $grigio; }
+
+  // Campi compilati male: il bordo diventa rosso solo dopo che
+  // l'utente ha scritto qualcosa (:user-invalid), non al caricamento.
+  .form-control:user-invalid,
+  .form-select:user-invalid {
+    border-color: $rosso;
+    background-color: rgba($rosso, .04);
+  }
+
+  .form-check-input { border-color: $rigatura-forte; }
+
+  &__nota {
+    font-size: 1.0625rem;
+    color: $grigio;
+    margin: 1rem 0 0;
+  }
+}
+
+.canali {
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+  border-top: 2px solid $inchiostro;
+
+  li { border-bottom: 1px solid $rigatura; }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .85rem 0;
+    color: $inchiostro;
+    text-decoration: none;
+    font-weight: 500;
+    &:hover { color: $copertina-chiara; }
+  }
+
+  svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; fill: currentColor; }
+}
